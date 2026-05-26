@@ -1,0 +1,626 @@
+/* Premium Luxury Palette Design Tokens */
+:root {
+  --emerald-deep: #0a2f1d;
+  --emerald-mid: #114c30;
+  --emerald-light: #1b724b;
+  --emerald-glow: rgba(0, 255, 157, 0.25);
+
+  --off-white: #f4f7f5;
+  --off-white-muted: #a3b8ad;
+
+  --gold-metallic: linear-gradient(
+    135deg,
+    #bf953f 0%,
+    #fcf6ba 25%,
+    #b38728 50%,
+    #fbf5b7 75%,
+    #aa771c 100%
+  );
+  --gold-solid: #cca43b;
+  --gold-glow: rgba(204, 164, 59, 0.3);
+
+  --panel-bg: rgba(10, 47, 29, 0.45);
+  --panel-blur: blur(25px);
+  --border-color: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar configuration for elegant premium internal panels */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-solid);
+}
+
+body {
+  background: radial-gradient(
+    circle at 50% 0%,
+    #164e33 0%,
+    #092014 60%,
+    #030d08 100%
+  );
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--off-white);
+  overflow: hidden;
+  position: relative;
+  padding: 40px; /* Gives nice breathing room around the edges */
+}
+
+/* Background Ambient Glows */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  filter: blur(140px);
+  z-index: 0;
+  opacity: 0.15;
+  pointer-events: none;
+}
+body::before {
+  top: 10%;
+  left: 10%;
+  background: var(--gold-solid);
+}
+body::after {
+  bottom: 10%;
+  right: 10%;
+  background: #00ff9d;
+}
+
+/* Main Shell Container */
+.player-container {
+  display: grid;
+  grid-template-columns: 260px 1fr 300px; /* Reduced sidebars slightly to clear central space */
+  grid-template-rows: 1fr auto;
+  width: 100%;
+  max-width: 1280px; /* Slightly tighter maximum width layout limit */
+  height: 80vh; /* Scaled down layout height to prevent vertical viewport clashing */
+  background: var(--panel-bg);
+  backdrop-filter: var(--panel-blur);
+  -webkit-backdrop-filter: var(--panel-blur);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  z-index: 1;
+  position: relative;
+}
+
+/* Responsive Top Bar */
+.top-navbar {
+  display: none;
+  grid-column: 1 / -1;
+  background: rgba(5, 21, 13, 0.8);
+  padding: 15px 20px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand h2 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: var(--gold-metallic);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.logo-icon {
+  font-size: 22px;
+  color: var(--gold-solid);
+  animation: spin 20s linear infinite;
+}
+
+/* Left Sidebar Layout */
+.sidebar {
+  background: rgba(5, 21, 13, 0.3);
+  border-right: 1px solid var(--border-color);
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.sidebar-brand-desktop {
+  margin-bottom: 5px;
+}
+
+.search-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.search-box input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--off-white);
+  width: 100%;
+  font-size: 14px;
+}
+.search-box i {
+  color: var(--off-white-muted);
+}
+
+#upload-trigger-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--gold-solid);
+  color: var(--gold-solid);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+#upload-trigger-btn:hover {
+  background: rgba(204, 164, 59, 0.1);
+  box-shadow: 0 0 15px var(--gold-glow);
+}
+
+.categories h3,
+.playlist-panel h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--off-white-muted);
+  margin-bottom: 12px;
+}
+.category-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cat-btn {
+  background: transparent;
+  border: none;
+  color: var(--off-white-muted);
+  padding: 10px 14px;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.cat-btn:hover,
+.cat-btn.active {
+  color: var(--off-white);
+  background: rgba(255, 255, 255, 0.05);
+}
+.cat-btn.active {
+  box-shadow: inset 4px 0 0 var(--gold-solid);
+  font-weight: 700;
+}
+
+/* Center Stage Components - Securely Locked and Structured Layout */
+.main-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 40px;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+/* Scaled down container tracking structure to provide ample layout clearance */
+.center-deck {
+  position: relative;
+  width: 550px; /* Scaled down from 440px to completely fix clipping issues */
+  height: 550px; /* Scaled down from 440px to completely fix clipping issues */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 3px;
+}
+
+.visualizer-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.v-bar {
+  position: absolute;
+  bottom: 50%;
+  width: 3px;
+  height: 8px;
+  background: linear-gradient(to top, var(--gold-solid) 0%, #ffffff 100%);
+  border-radius: 2px;
+  transform-origin: center bottom;
+  will-change: height, transform;
+}
+
+/* Perfecting Disc Framework Dimensions */
+.disc-wrapper {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vinyl-disc {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(#111, #1a1a1a 4px, #222 8px);
+  border: 10px solid #0d0d0d;
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.6),
+    inset 0 0 15px rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spin 15s linear infinite paused;
+  position: relative;
+}
+.vinyl-disc.playing {
+  animation-play-state: running;
+}
+.vinyl-disc img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #111;
+  z-index: 3;
+}
+.vinyl-center {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  z-index: 4;
+  border: 4px solid #000;
+}
+
+/* Metadata Text styling */
+.track-details {
+  text-align: center;
+  margin-top: 15px;
+  z-index: 2;
+  width: 100%;
+  max-width: 400px;
+}
+.track-details h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-details p {
+  color: var(--off-white-muted);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+/* Scrub Bar Styling */
+.progress-container {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 11px;
+  color: var(--off-white-muted);
+  z-index: 2;
+}
+.progress-bar-bg {
+  flex: 1;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  position: relative;
+  cursor: pointer;
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--gold-metallic);
+  border-radius: 10px;
+  position: absolute;
+}
+
+/* Action Controls Dashboard */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 20px;
+  z-index: 2;
+}
+.ctrl-btn {
+  background: transparent;
+  border: none;
+  color: var(--off-white-muted);
+  font-size: 16px;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+.ctrl-btn:hover {
+  color: var(--off-white);
+  background: rgba(255, 255, 255, 0.05);
+}
+.ctrl-btn.active {
+  color: var(--gold-solid);
+  text-shadow: 0 0 10px var(--gold-glow);
+}
+
+.play-main {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--off-white);
+  color: #06150e;
+  font-size: 20px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
+}
+.play-main:hover {
+  transform: scale(1.05);
+  background: #ffffff;
+}
+
+.action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 400px;
+  margin-top: 20px;
+  z-index: 2;
+}
+.action-sub-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  color: var(--off-white);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+.action-sub-btn.in-playlist {
+  background: rgba(204, 164, 59, 0.15);
+  border-color: var(--gold-solid);
+  color: var(--gold-solid);
+}
+
+.volume-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.volume-container i {
+  font-size: 12px;
+  color: var(--off-white-muted);
+}
+.volume-container input {
+  width: 80px;
+  accent-color: var(--gold-solid);
+  cursor: pointer;
+  height: 4px;
+}
+
+/* Right Playlist Pipeline Panel Queue */
+.playlist-panel {
+  background: rgba(5, 21, 13, 0.15);
+  border-left: 1px solid var(--border-color);
+  padding: 25px 20px;
+  overflow-y: auto;
+}
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.track-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+.track-item:hover,
+.track-item.active-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+.track-item.active-track {
+  border-color: var(--gold-solid);
+}
+.track-item img {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.track-info {
+  flex: 1;
+  overflow: hidden;
+}
+.track-info h4 {
+  font-size: 13px;
+  color: var(--off-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-info p {
+  font-size: 11px;
+  color: var(--off-white-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2px;
+}
+.track-info .badge {
+  font-size: 9px;
+  padding: 1px 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  text-transform: capitalize;
+}
+.track-item.active-track h4 {
+  color: var(--gold-solid);
+  font-weight: 600;
+}
+
+/* Designer Footer Block */
+.designer-bar {
+  grid-column: 1 / -1;
+  background: #04140d;
+  padding: 12px 20px;
+  text-align: center;
+  position: relative;
+  z-index: 5;
+  border-top: 1px solid var(--border-color);
+}
+.gold-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gold-metallic);
+}
+.designer-bar p {
+  font-size: 11px;
+  color: var(--off-white-muted);
+}
+.designer-bar strong {
+  color: var(--off-white);
+}
+.designer-bar a {
+  color: var(--gold-solid);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Responsive Structural Breakpoints */
+@media (max-width: 1024px) {
+  .player-container {
+    grid-template-columns: 220px 1fr;
+    height: 90vh;
+  }
+  .playlist-panel {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 0;
+  }
+  .player-container {
+    grid-template-columns: 1fr;
+    height: 100vh;
+    border-radius: 0;
+  }
+  .top-navbar {
+    display: flex;
+  }
+  .sidebar {
+    display: none;
+  }
+  .center-deck {
+    width: 260px;
+    height: 260px;
+  }
+  .disc-wrapper {
+    width: 180px;
+    height: 180px;
+  }
+  .vinyl-disc img {
+    width: 80px;
+    height: 80px;
+  }
+  .main-stage {
+    padding: 20px;
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

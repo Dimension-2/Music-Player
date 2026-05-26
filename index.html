@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Symphony - Premium Audio Player</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="player-container">
+      <div class="top-navbar">
+        <div class="brand">
+          <i class="fa-solid fa-compact-disc logo-icon"></i>
+          <h2>Symphony</h2>
+        </div>
+        <div class="nav-right-cluster">
+          <button id="theme-toggle-mobile" class="ctrl-btn" title="Toggle Theme">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <button id="mobile-menu-toggle" class="ctrl-btn" title="Toggle Panels">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar" id="sidebar-panel">
+        <div class="sidebar-brand-desktop">
+          <div class="brand">
+            <i class="fa-solid fa-compact-disc logo-icon"></i>
+            <h2>Symphony</h2>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="search-input" placeholder="Search tracks..." />
+        </div>
+
+        <input
+          type="file"
+          id="audio-file-input"
+          accept="audio/*"
+          multiple
+          style="display: none"
+        />
+
+        <button id="upload-trigger-btn" class="premium-btn">
+          <span class="btn-glow"></span>
+          <i class="fa-solid fa-cloud-arrow-up"></i> Upload Track
+        </button>
+
+        <div class="categories">
+          <h3>Categories</h3>
+          <div class="category-wrapper">
+            <button class="cat-btn active" data-category="all"><i class="fa-solid fa-music"></i> All Tracks</button>
+            <button class="cat-btn" data-category="electronic"><i class="fa-solid fa-bolt"></i> Electronic</button>
+            <button class="cat-btn" data-category="lofi"><i class="fa-solid fa-coffee"></i> Lofi Ambient</button>
+            <button class="cat-btn" data-category="cinematic"><i class="fa-solid fa-film"></i> Cinematic</button>
+            <button class="cat-btn" data-category="custom"><i class="fa-solid fa-folder-open"></i> My Uploads</button>
+            <button class="cat-btn" data-category="playlist"><i class="fa-solid fa-heart"></i> My Playlist</button>
+          </div>
+        </div>
+
+        <div class="sidebar-footer-controls">
+          <button id="theme-toggle-desktop" class="action-sub-btn theme-w-btn">
+            <i class="fa-solid fa-moon"></i> Dark Aesthetic
+          </button>
+        </div>
+      </div>
+
+      <div class="main-stage">
+        <div class="center-deck">
+          <div class="disc-wrapper">
+            <div class="vinyl-disc" id="vinyl-disc">
+              <img
+                src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=300&auto=format&fit=crop"
+                id="disc-cover"
+                alt="Cover Art"
+              />
+              <div class="vinyl-center"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-details">
+          <h1 id="track-title">Track Title</h1>
+          <p id="track-artist">Artist Name</p>
+        </div>
+
+        <div class="progress-container" id="progress-container">
+          <span id="current-time">0:00</span>
+          <div class="progress-bar-bg">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <span id="duration-time">0:00</span>
+        </div>
+
+        <div class="controls">
+          <button id="shuffle-btn" class="ctrl-btn functional-toggle" title="Shuffle">
+            <i class="fa-solid fa-shuffle"></i>
+          </button>
+          <button id="prev-btn" class="ctrl-btn" title="Previous">
+            <i class="fa-solid fa-backward-step"></i>
+          </button>
+          <button id="play-btn" class="play-main" title="Play/Pause">
+            <i class="fa-solid fa-play"></i>
+          </button>
+          <button id="next-btn" class="ctrl-btn" title="Next">
+            <i class="fa-solid fa-forward-step"></i>
+          </button>
+          <button id="repeat-btn" class="ctrl-btn functional-toggle" title="Repeat Mode">
+            <i class="fa-solid fa-repeat"></i>
+          </button>
+        </div>
+
+        <div class="action-row">
+          <button id="add-to-playlist-btn" class="action-sub-btn" title="Toggle Playlist Inclusion">
+            <i class="fa-regular fa-heart"></i> Add to Playlist
+          </button>
+          
+          <div class="control-sliders-cluster">
+            <div class="slider-element-unit dynamic-speed-node">
+              <i class="fa-solid fa-gauge-high" title="Playback Speed"></i>
+              <input
+                type="range"
+                id="speed-slider"
+                min="0.5"
+                max="2.0"
+                step="0.05"
+                value="1.0"
+                title="Playback Speed Multiplier"
+              />
+              <span id="speed-indicator">1.0x</span>
+            </div>
+
+            <div class="slider-element-unit">
+              <i class="fa-solid fa-volume-high" id="volume-icon"></i>
+              <input
+                type="range"
+                id="volume-slider"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.8"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="playlist-panel" id="playlist-panel">
+        <h3>Queue Pipeline</h3>
+        <div class="track-list" id="track-list"></div>
+      </div>
+
+      <div class="designer-bar">
+        <div class="gold-strip"></div>
+        <p>Created & Designed by <strong>Armaghan Ali</strong> | <a href="mailto:armaghanali304@gmail.com">armaghanali304@gmail.com</a></p>
+      </div>
+    </div>
+
+    <audio id="audio-element" crossorigin="anonymous"></audio>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
